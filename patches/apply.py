@@ -22,4 +22,12 @@ if call not in text:
     text = text.replace(anchor, anchor + "\n            " + call, 1)
     lib_rs.write_text(text)
 
+env_anchor = "pub fn run_app() {"
+env_call = "crate::app::webkit_features::apply_env();"
+if env_call not in text:
+    if env_anchor not in text:
+        sys.exit("pake patch: run_app not found in lib.rs")
+    text = text.replace(env_anchor, env_anchor + "\n    " + env_call, 1)
+    lib_rs.write_text(text)
+
 print("pake patch applied")

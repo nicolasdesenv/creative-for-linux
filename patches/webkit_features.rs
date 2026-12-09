@@ -26,6 +26,12 @@ mod imp {
         );
     }
 
+    pub fn apply_env() {
+        if std::env::var_os("JSC_useSharedArrayBuffer").is_none() {
+            std::env::set_var("JSC_useSharedArrayBuffer", "1");
+        }
+    }
+
     pub fn enable(window: &tauri::WebviewWindow) {
         let _ = window.with_webview(|webview| {
             let view = webview.inner();
@@ -59,7 +65,9 @@ mod imp {
 
 #[cfg(not(target_os = "linux"))]
 mod imp {
+    pub fn apply_env() {}
+
     pub fn enable(_window: &tauri::WebviewWindow) {}
 }
 
-pub use imp::enable;
+pub use imp::{apply_env, enable};

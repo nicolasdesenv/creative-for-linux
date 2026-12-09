@@ -4,14 +4,14 @@ set -uo pipefail
 cd "$(dirname "$0")"
 root="$(pwd)"
 
-all_apps=(express firefly acrobat lightroom frameio photoshop illustrator)
-spoof_apps=(photoshop illustrator)
+all_apps=(adobe)
+spoof_apps=(adobe)
 targets="deb,appimage,rpm"
 mode="pake"
 fallback=1
 apps=()
 
-ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+ua='Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
 usage() {
   cat <<EOF
@@ -22,7 +22,7 @@ Apps: ${all_apps[*]}
 Options:
   -t, --targets LIST   Pake targets (default: $targets)
   -b, --browser        Skip Pake and create Chrome/Chromium/Edge launchers instead
-      --no-fallback    Do not create browser launchers when a Photoshop/Illustrator build fails
+      --no-fallback    Do not create a browser launcher when the Pake build fails
   -h, --help           Show this help
 EOF
 }
@@ -106,11 +106,11 @@ EOF
 
 prepare_pake() {
   local pake_dir="$root/.pake"
-  if [ ! -x "$pake_dir/node_modules/.bin/pake" ]; then
+  if [ ! -f "$pake_dir/node_modules/pake-cli/dist/cli.js" ]; then
     npm install --prefix "$pake_dir" --no-audit --no-fund pake-cli@latest || return 1
   fi
   python3 "$root/patches/apply.py" "$pake_dir/node_modules/pake-cli" || return 1
-  pake_bin="$pake_dir/node_modules/.bin/pake"
+  pake_bin="$pake_dir/node_modules/pake-cli/dist/cli.js"
 }
 
 build_app() {
@@ -120,7 +120,7 @@ build_app() {
   stamp="$(mktemp)"
 
   echo "==> Building $app ($targets)"
-  if ! "$pake_bin" --config "apps/$app.json" --targets "$targets"; then
+  if ! node "$pake_bin" --config "apps/$app.json" --targets "$targets"; then
     rm -f "$stamp"
     return 1
   fi
