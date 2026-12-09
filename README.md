@@ -97,8 +97,8 @@ The first version was built with [Pake](https://github.com/tw93/Pake), which wra
 Requirements: Node.js 20 or newer. Building `.rpm` needs `rpm`, and building `.pacman` needs `bsdtar` (`libarchive-tools` on Debian and Ubuntu).
 
 ```sh
-git clone https://github.com/nicolasdesenv/adobe-express-desktop-linux.git
-cd adobe-express-desktop-linux
+git clone https://github.com/nicolasdesenv/creative-for-linux.git
+cd creative-for-linux
 npm install
 npm start
 ```

@@ -9,7 +9,7 @@
     "name": "nicolasdesenv",
     "email": "nicolasdesenv@users.noreply.github.com"
   },
-  "homepage": "https://github.com/nicolasdesenv/adobe-express-desktop-linux",
+  "homepage": "https://github.com/nicolasdesenv/creative-for-linux",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --linux",
