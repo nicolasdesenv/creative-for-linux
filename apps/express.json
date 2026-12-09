@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tw93/Pake/main/schema/pake.schema.json",
+  "url": "https://new.express.adobe.com/",
+  "name": "AdobeExpress",
+  "title": "Adobe Express",
+  "identifier": "io.github.nicolasdesenv.express",
+  "icon": "./icons/express.png",
+  "width": 1400,
+  "height": 900,
+  "minWidth": 900,
+  "minHeight": 600,
+  "appVersion": "1.0.0",
+  "newWindow": true,
+  "passwordAutosave": true,
+  "enableFind": true,
+  "safeDomain": "adobe.com,adobelogin.com,adobe.io,adobecc.com,frame.io,google.com,apple.com,facebook.com,microsoftonline.com,live.com"
+}

@@ -1,0 +1,6 @@
+dist/
+node_modules/
+*.deb
+*.AppImage
+*.rpm
+*.pkg.tar.zst
