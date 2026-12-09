@@ -1,0 +1,65 @@
+{
+  "name": "creative-for-linux",
+  "productName": "Creative for Linux",
+  "version": "1.0.0",
+  "description": "Desktop app for Adobe web apps on Linux",
+  "main": "src/main.js",
+  "license": "MIT",
+  "author": {
+    "name": "nicolasdesenv",
+    "email": "nicolasdesenv@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/nicolasdesenv/adobe-express-desktop-linux",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:rpm": "electron-builder --linux rpm",
+    "dist:pacman": "electron-builder --linux pacman"
+  },
+  "devDependencies": {
+    "electron": "45.6.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.nicolasdesenv.creativeforlinux",
+    "productName": "Creative for Linux",
+    "executableName": "creative-for-linux",
+    "artifactName": "${name}-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm",
+        "pacman"
+      ],
+      "category": "Graphics",
+      "icon": "build/icons",
+      "synopsis": "Adobe web apps as a Linux desktop app",
+      "maintainer": "nicolasdesenv <nicolasdesenv@users.noreply.github.com>",
+      "desktop": {
+        "entry": {
+          "Name": "Creative for Linux",
+          "GenericName": "Creative Apps",
+          "Comment": "Photoshop, Illustrator, Express, Firefly, Acrobat, Lightroom and Frame.io",
+          "StartupWMClass": "creative-for-linux",
+          "Keywords": "photoshop;illustrator;express;firefly;acrobat;lightroom;frameio;adobe;"
+        }
+      },
+      "description": "Runs Photoshop, Illustrator, Express, Firefly, Acrobat, Lightroom and Frame.io web apps as a native Linux desktop app.",
+      "syncDesktopName": true
+    },
+    "publish": null
+  },
+  "desktopName": "creative-for-linux.desktop"
+}

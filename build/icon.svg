@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f5bff"/>
+      <stop offset="1" stop-color="#4b1fd1"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7244f0"/>
+      <stop offset="1" stop-color="#5d2fe0"/>
+    </linearGradient>
+    <linearGradient id="bgU" gradientUnits="userSpaceOnUse" x1="64" y1="64" x2="960" y2="960">
+      <stop offset="0" stop-color="#8f5bff"/>
+      <stop offset="1" stop-color="#4b1fd1"/>
+    </linearGradient>
+    <mask id="under" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <path d="M512 512 C600 400 790 370 790 512 C790 654 600 624 512 512 C424 400 234 370 234 512 C234 654 424 624 512 512" fill="none" stroke="#ffffff" stroke-width="94"/>
+    </mask>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#shine)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M512 512 C600 400 790 370 790 512 C790 654 600 624 512 512 C424 400 234 370 234 512 C234 654 424 624 512 512" stroke="#ffffff" stroke-width="92"/>
+    <path d="M459.7 561.6 C479.1 547.7 497.0 531.0 512.0 512.0 C527.0 493.0 544.9 476.3 564.3 462.4" stroke="url(#bgU)" stroke-width="124" stroke-linecap="butt" mask="url(#under)"/>
+    <path d="M357.8 605.2 C412.1 596.2 472.4 562.4 512.0 512.0 C551.6 461.6 611.9 427.8 666.2 418.8" stroke="#ffffff" stroke-width="92"/>
+  </g>
+</svg>
