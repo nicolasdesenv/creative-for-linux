@@ -72,6 +72,8 @@ Photoshop Web and Illustrator Web refuse to load on Linux ("Unsupported browser"
 - send a Chrome 131 on Windows `User-Agent` header (`userAgent` in the config);
 - inject [`inject/chrome-windows.js`](inject/chrome-windows.js) at document start, overriding `navigator.userAgent`, `platform`, `vendor`, `appVersion`, `userAgentData` (Client Hints, including `getHighEntropyValues`) and `window.chrome`.
 
+Both also start with `?no_browsercheck=1`, and every app is built with a small patch to Pake ([`patches/`](patches)) that turns on WebKitGTK features that ship disabled: `StorageAPI`, `StorageAPIEstimate`, `FileSystem` (OPFS), `AccessHandle`, `FileSystemWritableStream` and `FileSystemHandleSerialization`. Photoshop needs OPFS as its scratch disk; without it the editor reports that the device does not meet the minimum requirements.
+
 This gets past the browser check, but WebKitGTK may still fail to run the editors (WebGL2, WebAssembly threads, heavy canvas work). If that happens, use browser launchers:
 
 ```bash

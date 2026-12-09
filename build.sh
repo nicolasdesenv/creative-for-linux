@@ -104,6 +104,15 @@ EOF
   echo "Launcher installed: $apps_dir/adobe-suite-$app.desktop ($browser)"
 }
 
+prepare_pake() {
+  local pake_dir="$root/.pake"
+  if [ ! -x "$pake_dir/node_modules/.bin/pake" ]; then
+    npm install --prefix "$pake_dir" --no-audit --no-fund pake-cli@latest || return 1
+  fi
+  python3 "$root/patches/apply.py" "$pake_dir/node_modules/pake-cli" || return 1
+  pake_bin="$pake_dir/node_modules/.bin/pake"
+}
+
 build_app() {
   local app="$1"
   local name stamp
@@ -111,7 +120,7 @@ build_app() {
   stamp="$(mktemp)"
 
   echo "==> Building $app ($targets)"
-  if ! npx --yes pake-cli@latest --config "apps/$app.json" --targets "$targets"; then
+  if ! "$pake_bin" --config "apps/$app.json" --targets "$targets"; then
     rm -f "$stamp"
     return 1
   fi
@@ -121,6 +130,11 @@ build_app() {
   rm -f "$stamp"
   ls dist | grep -i "^$name" >/dev/null
 }
+
+if [ "$mode" = "pake" ] && ! prepare_pake; then
+  echo "Could not install or patch pake-cli" >&2
+  exit 1
+fi
 
 ok=()
 failed=()
