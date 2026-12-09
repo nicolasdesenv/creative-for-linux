@@ -105,10 +105,6 @@ Adobe's web apps do not fail on Linux for technical reasons. They read the platf
 6. **App drawer.** The switcher is injected into a closed shadow root, so it cannot clash with or be styled by the page. Its icons are inline SVG.
 7. **Desktop shell.** A single-instance window, a persistent partition, a permission policy limited to Adobe origins, external links sent to your default browser, and an unload handler that lets you switch apps while a document is open.
 
-### Why not a lighter WebView?
-
-The first version was built with [Pake](https://github.com/tw93/Pake), which wraps WebKitGTK and produces a ~5 MB app. It got surprisingly far. That required enabling hidden WebKit features, exposing `SharedArrayBuffer` through JavaScriptCore flags and polyfilling OPFS sync access handles inside Photoshop's worker threads. But WebKitGTK cannot run Illustrator's WebGL-in-a-worker renderer, which leaves a black canvas, and GPU compositing had to be disabled for stability across Wayland compositors, which made Photoshop slow. Chromium solves both, so the app moved to Electron.
-
 ## Build from source
 
 Requirements: Node.js 20 or newer. Building `.rpm` needs `rpm`, and building `.pacman` needs `bsdtar` (`libarchive-tools` on Debian and Ubuntu).
