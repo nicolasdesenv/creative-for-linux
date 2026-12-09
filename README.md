@@ -27,6 +27,23 @@ Adobe ships web versions of its creative apps, but they refuse to run on Linux. 
 
 You still need your own Adobe account and subscription. This project does not unlock paid features. It only lets Linux users run what they already pay for.
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/photoshop.png" alt="Photoshop running in Creative for Linux" width="900">
+</p>
+<p align="center"><i>Photoshop home</i></p>
+
+<p align="center">
+  <img src="assets/screenshots/illustrator.png" alt="Illustrator editing a path with the Pen tool in Creative for Linux" width="900">
+</p>
+<p align="center"><i>Illustrator with the Pen tool on a GPU-rendered artboard</i></p>
+
+<p align="center">
+  <img src="assets/screenshots/app-drawer.png" alt="App drawer listing Photoshop, Illustrator, Express, Firefly, Acrobat, Lightroom and Frame.io" width="320">
+</p>
+<p align="center"><i>The app drawer switches between apps from anywhere</i></p>
+
 ## Features
 
 - **Runs on Linux.** Photoshop and Illustrator open without the unsupported device or browser screens.
