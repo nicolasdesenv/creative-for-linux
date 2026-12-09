@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/tw93/Pake/main/schema/pake.schema.json",
-  "url": "https://photoshop.adobe.com/",
+  "url": "https://photoshop.adobe.com/?no_browsercheck=1",
   "name": "AdobePhotoshop",
   "title": "Adobe Photoshop",
   "identifier": "io.github.nicolasdesenv.photoshop",
@@ -15,5 +15,8 @@
   "enableFind": true,
   "safeDomain": "adobe.com,adobelogin.com,adobe.io,adobecc.com,frame.io,google.com,apple.com,facebook.com,microsoftonline.com,live.com",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-  "inject": ["./inject/chrome-windows.js"]
+  "inject": [
+    "./inject/chrome-windows.js"
+  ],
+  "restoreLastUrl": false
 }
